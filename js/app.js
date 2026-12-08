@@ -119,8 +119,8 @@
         '<td data-label="Protocolo"><span class="proto">' + esc(r.protocolo) + '</span></td>' +
         '<td data-label="Solicitante"><div><span class="strong">' + esc(r.nome) + '</span><span class="sub">' + esc(Store.vinculo(r)) + '</span></div></td>' +
         '<td data-label="Atividade">' + esc(r.atividade) + '</td>' +
-        '<td data-label="Data">' + PDF.fmtData(r.data) + '</td>' +
-        '<td data-label="Horário">' + horario(r) + '</td>' +
+        '<td data-label="Data" class="nowrap">' + PDF.fmtData(r.data) + '</td>' +
+        '<td data-label="Horário" class="nowrap">' + horario(r) + '</td>' +
         '<td data-label="Materiais" class="num">' + Store.totalMateriais(r) + '</td>' +
         '<td data-label="Situação">' + badge(r.status) + '</td>' +
         '<td class="actions-cell"><div class="row-actions">' +

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de Utilização – Gerenciador de Reservas – Exposições no Pátio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312345A'/%3E%3Cpath d='M8 21h16M10 21v-6h12v6M12 15v-3h8v3' stroke='%2321966B' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy: #12345A; --blue: #246B9A; --green: #21966B; --green-light: #E8F5EE;
+      --gray: #F3F5F7; --ink: #1B2A3A; --soft: #5D6B7A; --border: #DFE5EB;
+      --amber-bg: #FFF4DC; --amber-ink: #8A5A00; --red-bg: #FBE9E9; --red-ink: #A23434; --blue-bg: #E6F0F7;
+      --sans: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--gray); line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue); }
+    header.top { background: var(--navy); color: #fff; border-bottom: 4px solid var(--green); }
+    .top-in { max-width: 1180px; margin: 0 auto; padding: 30px 28px 34px; display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+    .kicker { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: #9fd9bf; font-weight: 600; margin: 0 0 6px; }
+    header h1 { margin: 0; font-size: 32px; line-height: 1.2; letter-spacing: -.3px; }
+    header p.sub { margin: 8px 0 0; color: rgba(255,255,255,.75); font-size: 15px; }
+    .top-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 9px; padding: 10px 16px; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #1b8159; }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 28px 60px; display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; }
+    nav.toc { position: sticky; top: 20px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; font-size: 14px; }
+    nav.toc strong { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--green); margin: 0 8px 8px; }
+    nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+    nav.toc li { counter-increment: t; }
+    nav.toc a { display: flex; gap: 8px; padding: 6px 8px; border-radius: 7px; color: var(--ink); text-decoration: none; line-height: 1.35; }
+    nav.toc a::before { content: counter(t) "."; color: var(--soft); min-width: 20px; }
+    nav.toc a:hover { background: var(--green-light); color: var(--green); }
+
+    main section { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin-bottom: 22px; }
+    h2 { margin: 0 0 14px; font-size: 23px; color: var(--navy); display: flex; align-items: center; gap: 12px; line-height: 1.3; }
+    h2 .n { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green-light); color: var(--green); font-size: 16px; }
+    h3 { margin: 26px 0 8px; font-size: 18px; color: var(--navy); }
+    p { margin: 0 0 12px; }
+    ul, ol.steps { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    ol.steps { counter-reset: s; list-style: none; padding-left: 0; }
+    ol.steps > li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 12px; }
+    ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 27px; height: 27px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 13.5px; font-weight: 700; display: grid; place-items: center; }
+    figure { margin: 18px 0 22px; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 6px 24px rgba(18,52,90,.08); background: #fff; }
+    figure.narrow img { max-width: 620px; }
+    figure.phone img { max-width: 300px; }
+    figure.doc img { max-width: 520px; }
+    figcaption { font-size: 13.5px; color: var(--soft); margin-top: 8px; }
+    .ui { display: inline-block; font-weight: 600; color: var(--navy); background: var(--gray); border: 1px solid var(--border); border-radius: 6px; padding: 0 7px; font-size: 14.5px; white-space: nowrap; }
+    .note, .warn, .tip { border-radius: 10px; padding: 14px 18px 14px 18px; margin: 16px 0; border-left: 4px solid; }
+    .note { background: var(--blue-bg); border-color: var(--blue); }
+    .tip { background: var(--green-light); border-color: var(--green); }
+    .warn { background: var(--amber-bg); border-color: #D9971A; }
+    .note > b:first-child, .tip > b:first-child, .warn > b:first-child { display: block; margin-bottom: 2px; color: var(--navy); }
+    .note p:last-child, .tip p:last-child, .warn p:last-child, .note ul:last-child, .warn ul:last-child { margin-bottom: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 15px; }
+    th { background: var(--blue); color: #fff; text-align: left; padding: 10px 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
+    th:first-child { border-radius: 8px 0 0 0; } th:last-child { border-radius: 0 8px 0 0; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #F8FAFB; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .s-pendente { background: var(--amber-bg); color: var(--amber-ink); } .s-aprovada { background: var(--green-light); color: var(--green); }
+    .s-concluida { background: var(--blue-bg); color: var(--blue); } .s-cancelada { background: var(--red-bg); color: var(--red-ink); }
+    .icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--gray); border: 1px solid var(--border); color: var(--soft); vertical-align: middle; }
+    .icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 6px; }
+    .flow div { background: var(--gray); border-radius: 10px; padding: 14px; border-top: 4px solid var(--green); font-size: 14.5px; }
+    .flow b { display: block; color: var(--navy); margin-bottom: 4px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 0 16px; margin-bottom: 10px; }
+    details[open] { padding-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 600; color: var(--navy); padding: 13px 0; list-style-position: outside; }
+    footer { text-align: center; color: var(--soft); font-size: 13.5px; padding: 0 20px 40px; }
+
+    @media (max-width: 900px) {
+      .wrap { grid-template-columns: 1fr; padding: 20px 14px 40px; gap: 18px; }
+      nav.toc { position: static; }
+      main section { padding: 22px 18px; }
+      header h1 { font-size: 25px; }
+      .top-in { padding: 24px 18px 26px; }
+      .flow, .two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) { .flow, .two { grid-template-columns: 1fr; } table { font-size: 14px; } }
+
+    @media print {
+      @page { size: A4; margin: 14mm 14mm 16mm; }
+      body { background: #fff; font-size: 11pt; line-height: 1.5; }
+      header.top { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top-actions, nav.toc { display: none; }
+      .wrap { display: block; padding: 18px 0 0; max-width: none; }
+      main section { border: 0; padding: 0; margin: 0 0 22px; }
+      h2, h3 { break-after: avoid; }
+      figure, table, .note, .tip, .warn, details { break-inside: avoid; }
+      figure img { box-shadow: none; max-width: 82% !important; }
+      details { border: 0; padding: 0; } details > *:not(summary) { display: block; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      footer { padding-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div>
+        <p class="kicker">Centro Universitário Nobre – UNIFAN · Manual de utilização</p>
+        <h1>Gerenciador de Reservas – Exposições no Pátio</h1>
+        <p class="sub">Como cadastrar, acompanhar e documentar as reservas de materiais para exposições no pátio.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-outline" onclick="window.print()" type="button">
+          <svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-4v5H7v-5H3v-6a2 2 0 0 1 2-2zm4 8v3h6v-3z"/></svg>Imprimir / salvar em PDF
+        </button>
+        <a class="btn btn-green" href="index.html">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>Abrir o sistema
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Sumário">
+      <strong>Sumário</strong>
+      <ol>
+        <li><a href="#visao">Visão geral</a></li>
+        <li><a href="#dados">Onde ficam os dados</a></li>
+        <li><a href="#painel">Painel</a></li>
+        <li><a href="#cadastro">Cadastrar uma reserva</a></li>
+        <li><a href="#gerenciar">Consultar e gerenciar</a></li>
+        <li><a href="#situacoes">Situações da reserva</a></li>
+        <li><a href="#pdf">Documento PDF (duas vias)</a></li>
+        <li><a href="#relatorio">Relatório consolidado</a></li>
+        <li><a href="#instituicao">Identificação institucional</a></li>
+        <li><a href="#celular">Uso no celular</a></li>
+        <li><a href="#duvidas">Dúvidas frequentes</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <!-- 1 -->
+      <section id="visao">
+        <h2><span class="n">1</span>Visão geral</h2>
+        <p>O <b>Gerenciador de Reservas – Exposições no Pátio</b> registra os pedidos de mesas, suportes de banner, toalhas, tomadas e extensões, cadeiras e outros materiais usados em exposições e atividades no pátio institucional. Ele também emite os documentos em PDF que formalizam a retirada e a devolução desses materiais.</p>
+        <p>O sistema funciona direto no navegador, no computador ou no celular. Não é preciso instalar nada nem criar login.</p>
+        <div class="flow">
+          <div><b>1. Cadastrar</b>Registre o pedido com solicitante, atividade, horários e materiais.</div>
+          <div><b>2. Avaliar</b>Altere a situação para <i>Aprovada</i> ou <i>Cancelada</i>.</div>
+          <div><b>3. Emitir o PDF</b>Imprima as duas vias e colha as assinaturas na retirada.</div>
+          <div><b>4. Concluir</b>Após a devolução, marque a reserva como <i>Concluída</i>.</div>
+        </div>
+        <p>O menu lateral dá acesso às quatro telas do sistema: <span class="ui">Painel</span>, <span class="ui">Reservas</span>, <span class="ui">Nova reserva</span> e <span class="ui">Relatório PDF</span>.</p>
+      </section>
+
+      <!-- 2 -->
+      <section id="dados">
+        <h2><span class="n">2</span>Onde ficam os dados</h2>
+        <p>As reservas são salvas automaticamente <b>no próprio navegador</b> em que foram cadastradas, no armazenamento local. Não existe servidor nem banco de dados externo.</p>
+        <div class="warn">
+          <b>Importante</b>
+          <ul>
+            <li>Os registros existem <b>somente naquele navegador e naquele computador</b>. Se você abrir o sistema em outro computador, em outro navegador ou no celular, a lista estará vazia.</li>
+            <li><b>Limpar os dados de navegação</b> (cookies e dados de sites) <b>apaga todas as reservas</b>.</li>
+            <li>Não use <b>aba anônima ou privada</b>: os dados são descartados quando a janela é fechada.</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <b>Recomendação</b>
+          <p>Defina <b>um único computador e navegador</b> para a gestão das reservas. Gere o <a href="#relatorio">relatório consolidado em PDF</a> com frequência, por exemplo toda semana, e guarde-o como registro de segurança.</p>
+        </div>
+        <p>Fechar o navegador ou desligar o computador <b>não</b> apaga nada: ao abrir o sistema de novo, as reservas continuam lá.</p>
+      </section>
+
+      <!-- 3 -->
+      <section id="painel">
+        <h2><span class="n">3</span>Painel</h2>
+        <p>É a tela inicial. Mostra os números gerais e as próximas atividades programadas.</p>
+        <figure><img src="img/manual/01-painel.jpg" alt="Tela do Painel com indicadores e lista de próximas atividades" loading="lazy"><figcaption>Figura 1 – Painel com os indicadores e as próximas atividades.</figcaption></figure>
+        <table>
+          <thead><tr><th>Indicador</th><th>O que mostra</th></tr></thead>
+          <tbody>
+            <tr><td><b>Total de reservas</b></td><td>Todas as reservas cadastradas, em qualquer situação.</td></tr>
+            <tr><td><b>Pendentes</b></td><td>Reservas que ainda aguardam avaliação.</td></tr>
+            <tr><td><b>Aprovadas</b></td><td>Reservas aprovadas, que ainda não foram concluídas.</td></tr>
+            <tr><td><b>Próximas exposições</b></td><td>Reservas <i>Pendentes</i> ou <i>Aprovadas</i> com data a partir de hoje.</td></tr>
+          </tbody>
+        </table>
+        <p>Em <b>Próximas atividades</b>, clique em qualquer item para abrir os detalhes da reserva. O botão <span class="ui">Ver todas</span> leva à lista completa.</p>
+      </section>
+
+      <!-- 4 -->
+      <section id="cadastro">
+        <h2><span class="n">4</span>Cadastrar uma reserva</h2>
+        <p>Clique em <span class="ui">+ Nova reserva</span>, no menu lateral ou no botão verde do topo. O formulário tem quatro blocos. Os campos marcados com <b>*</b> são obrigatórios.</p>
+
+        <h3>4.1 Identificação do solicitante</h3>
+        <figure><img src="img/manual/02-formulario-solicitante.jpg" alt="Formulário: identificação do solicitante e informações da exposição" loading="lazy"><figcaption>Figura 2 – Identificação do solicitante e informações da exposição.</figcaption></figure>
+        <ul>
+          <li><b>Nome completo *</b>: quem está solicitando. Pode ser uma pessoa ou um núcleo, por exemplo "Núcleo de Gestão".</li>
+          <li><b>Área *</b>: Tecnologia e Engenharias, Gestão e Negócios, Saúde, Arquitetura e Design ou Ciências Jurídicas.</li>
+          <li><b>Curso</b>: a lista mostra apenas os cursos da área escolhida. Se a atividade for da <b>área inteira</b>, e não de um curso específico, mantenha a opção <span class="ui">Toda a área (sem curso específico)</span>.</li>
+          <li><b>Modalidade</b>: Presencial, Semipresencial ou EAD. Use <span class="ui">Não se aplica</span> quando não fizer sentido, como em pedidos de uma área inteira.</li>
+          <li><b>Telefone ou contato</b>: opcional.</li>
+          <li><b>Responsável pela solicitação *</b>: professor, coordenador ou pessoa que responde pelo pedido e pelos materiais.</li>
+        </ul>
+
+        <h3>4.2 Informações da exposição</h3>
+        <ul>
+          <li><b>Nome ou título da atividade *</b> e <b>Descrição ou finalidade</b>.</li>
+          <li><b>Data da realização *</b> e <b>Horário de realização *</b>, com início e fim. O horário final precisa ser posterior ao inicial.</li>
+          <li><b>Horário de montagem</b> e <b>Horário de desmontagem</b>: ajudam a equipe a separar e recolher os materiais na hora certa.</li>
+          <li><b>Observações adicionais</b>: necessidades especiais, como ponto de energia ou local preferido no pátio.</li>
+        </ul>
+
+        <h3>4.3 Materiais solicitados</h3>
+        <p>Informe a quantidade de cada material. Use os botões <span class="ui">−</span> e <span class="ui">+</span> ou digite o número. A linha fica verde quando a quantidade é maior que zero. Materiais com quantidade <b>0</b> não aparecem nos documentos.</p>
+        <figure class="narrow"><img src="img/manual/03-materiais.jpg" alt="Bloco de materiais com quantidades e um material personalizado" loading="lazy"><figcaption>Figura 3 – Materiais padrão e um material adicionado em "Outros materiais".</figcaption></figure>
+        <p>Para pedir algo que não está na lista, como um painel expositor ou uma caixa de som, clique em <span class="ui">+ Adicionar material</span>. Depois informe o nome, a quantidade e, se quiser, uma observação. A lixeira da linha remove o material.</p>
+
+        <h3>4.4 Situação e salvamento</h3>
+        <figure class="narrow"><img src="img/manual/04-situacao.jpg" alt="Seletor de situação da reserva" loading="lazy"><figcaption>Figura 4 – Escolha da situação. Novas reservas começam como Pendente.</figcaption></figure>
+        <p>Clique em <span class="ui">Salvar reserva</span>. O sistema mostra uma mensagem de confirmação com o <b>número de protocolo</b> gerado, por exemplo <b>RP-0006/2026</b>, e abre a lista de reservas.</p>
+        <div class="note">
+          <b>Sobre o protocolo</b>
+          <p>O protocolo é criado automaticamente e é sequencial. Ele nunca se repete: se uma reserva for excluída, o número dela não é reutilizado.</p>
+        </div>
+        <p>Se algum campo obrigatório ficar vazio, ele aparece com borda vermelha e uma mensagem pede o preenchimento. Nada é salvo até que o problema seja corrigido.</p>
+      </section>
+
+      <!-- 5 -->
+      <section id="gerenciar">
+        <h2><span class="n">5</span>Consultar e gerenciar reservas</h2>
+        <p>A tela <span class="ui">Reservas</span> lista todas as solicitações em ordem cronológica de realização. Para cada uma, mostra protocolo, solicitante (com curso ou área e modalidade), atividade, data, horário, total de itens e situação.</p>
+        <figure><img src="img/manual/05-reservas.jpg" alt="Lista de reservas com filtros e ações" loading="lazy"><figcaption>Figura 5 – Lista de reservas.</figcaption></figure>
+
+        <h3>5.1 Filtros</h3>
+        <figure><img src="img/manual/06-filtros.jpg" alt="Filtros da lista de reservas" loading="lazy"><figcaption>Figura 6 – Filtros por texto, período e situação.</figcaption></figure>
+        <ul>
+          <li><b>Solicitante, atividade ou protocolo</b>: busca por nome, responsável, atividade, protocolo, curso, área ou modalidade.</li>
+          <li><b>Data inicial</b> e <b>Data final</b>: mostram só as reservas realizadas nesse período.</li>
+          <li><b>Situação</b>: Pendente, Aprovada, Concluída ou Cancelada.</li>
+        </ul>
+        <p>Os filtros podem ser combinados e são aplicados enquanto você digita. <span class="ui">Limpar filtros</span> volta a mostrar tudo.</p>
+
+        <h3>5.2 Ações de cada reserva</h3>
+        <table>
+          <thead><tr><th style="width:70px">Ícone</th><th>Ação</th><th>O que faz</th></tr></thead>
+          <tbody>
+            <tr><td><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg></span></td><td><b>Visualizar</b></td><td>Abre uma janela com todos os dados da reserva. De lá também é possível excluir, editar ou gerar o PDF.</td></tr>
+            <tr><td><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 17.3V20h2.7l8-8-2.7-2.7zM19.7 7a1 1 0 0 0 0-1.4l-1.3-1.3a1 1 0 0 0-1.4 0l-1.6 1.6 2.7 2.7z"/></svg></span></td><td><b>Editar</b></td><td>Abre o formulário preenchido. Altere o que for preciso, inclusive a situação, e clique em <span class="ui">Salvar alterações</span>. O protocolo não muda.</td></tr>
+            <tr><td><span class="icon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M8.5 17.5h7M12 10.5v5m0 0-2.3-2.3M12 15.5l2.3-2.3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></td><td><b>Gerar PDF</b></td><td>Baixa o documento da reserva com as duas vias. Veja a <a href="#pdf">seção 7</a>.</td></tr>
+            <tr><td><span class="icon"><svg viewBox="0 0 24 24"><path d="M7 6h10l-1 14H8zm2-3h6l1 2h4v2H4V5h4z"/></svg></span></td><td><b>Excluir</b></td><td>Remove a reserva depois de uma confirmação. <b>Não pode ser desfeito.</b></td></tr>
+          </tbody>
+        </table>
+        <div class="two">
+          <figure><img src="img/manual/08-detalhes.jpg" alt="Janela de detalhes da reserva" loading="lazy"><figcaption>Figura 7 – Detalhes da reserva.</figcaption></figure>
+          <figure><img src="img/manual/09-excluir.jpg" alt="Confirmação de exclusão" loading="lazy"><figcaption>Figura 8 – Confirmação antes de excluir.</figcaption></figure>
+        </div>
+        <div class="tip">
+          <b>Excluir ou cancelar?</b>
+          <p>Para manter o histórico, prefira mudar a situação para <span class="badge s-cancelada">Cancelada</span> em vez de excluir. Exclua apenas registros feitos por engano ou duplicados.</p>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="situacoes">
+        <h2><span class="n">6</span>Situações da reserva</h2>
+        <table>
+          <thead><tr><th style="width:150px">Situação</th><th>Quando usar</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge s-pendente">Pendente</span></td><td>Pedido registrado, aguardando avaliação. É a situação inicial.</td></tr>
+            <tr><td><span class="badge s-aprovada">Aprovada</span></td><td>Pedido aceito. Os materiais serão disponibilizados na data informada.</td></tr>
+            <tr><td><span class="badge s-concluida">Concluída</span></td><td>A atividade aconteceu e os materiais foram devolvidos.</td></tr>
+            <tr><td><span class="badge s-cancelada">Cancelada</span></td><td>O pedido foi negado ou desistido. O registro continua no histórico.</td></tr>
+          </tbody>
+        </table>
+        <p>Para mudar a situação, use <b>Editar</b>, escolha a nova situação no bloco 4 do formulário e salve.</p>
+      </section>
+
+      <!-- 7 -->
+      <section id="pdf">
+        <h2><span class="n">7</span>Documento PDF da reserva (duas vias)</h2>
+        <p>O botão <b>Gerar PDF</b> baixa um arquivo A4 com <b>duas vias idênticas</b>:</p>
+        <ul>
+          <li><b>Página 1 – Via do solicitante</b>: fica com quem retirou os materiais.</li>
+          <li><b>Página 2 – Via da administração</b>: fica arquivada no setor responsável.</li>
+        </ul>
+        <div class="two">
+          <figure class="doc"><img src="img/manual/13-pdf-via.jpg" alt="Primeira página do PDF: via do solicitante" loading="lazy"><figcaption>Figura 9 – Via do solicitante.</figcaption></figure>
+          <div>
+            <p><b>O documento contém:</b></p>
+            <ul>
+              <li>Cabeçalho com a instituição, o título, o <b>protocolo</b> e a identificação da via.</li>
+              <li>Faixa de resumo com o protocolo, a data de emissão, a data da atividade e a situação.</li>
+              <li>Identificação do solicitante: nome, responsável, área, curso, modalidade e contato.</li>
+              <li>Informações da atividade: nome, descrição, data, horários de realização, montagem e desmontagem, e observações.</li>
+              <li>Relação dos materiais, com quantidades, observações e total de itens.</li>
+              <li><b>Termo de responsabilidade</b> pelo uso, pela conservação e pela devolução dos materiais.</li>
+              <li>Campos para <b>assinatura</b> do solicitante e do responsável pela entrega, <b>datas de retirada e devolução</b> e observações.</li>
+            </ul>
+          </div>
+        </div>
+        <h3>Como usar na prática</h3>
+        <ol class="steps">
+          <li>Com a reserva <span class="badge s-aprovada">Aprovada</span>, gere o PDF e imprima as duas páginas.</li>
+          <li>Na <b>retirada</b>, o solicitante e o responsável pela entrega assinam as duas vias e preenchem a data e a hora da retirada.</li>
+          <li>Entregue a via do solicitante e arquive a via da administração.</li>
+          <li>Na <b>devolução</b>, preencha a data e a hora da devolução e anote em "Observações" o estado dos materiais.</li>
+          <li>Edite a reserva e mude a situação para <span class="badge s-concluida">Concluída</span>.</li>
+        </ol>
+        <div class="note">
+          <b>Bom saber</b>
+          <ul>
+            <li>Gerar o PDF <b>não altera</b> nenhum dado da reserva. Você pode gerar o documento quantas vezes quiser.</li>
+            <li>Com muitos materiais, a tabela continua na página seguinte, com cabeçalho de continuação. Nesse caso, cada via ocupa mais de uma página, e o rodapé indica a via e o número da página.</li>
+            <li>O arquivo é salvo na pasta de downloads com um nome como <code>Reserva_RP-0001-2026_Nome.pdf</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section id="relatorio">
+        <h2><span class="n">8</span>Relatório consolidado em PDF</h2>
+        <p>Na tela <span class="ui">Relatório PDF</span>, você gera um único documento com várias reservas, ideal para consulta administrativa, prestação de contas e cópia de segurança.</p>
+        <figure><img src="img/manual/10-relatorio.jpg" alt="Tela de geração do relatório consolidado" loading="lazy"><figcaption>Figura 10 – Opções do relatório consolidado.</figcaption></figure>
+        <ol class="steps">
+          <li>Escolha <b>Todas as reservas</b> ou <b>Período selecionado</b>. No período, informe as datas <b>De</b> e <b>Até</b>, que se referem à data de realização.</li>
+          <li>Marque ou desmarque <b>Incluir reservas canceladas</b>.</li>
+          <li>Confira quantas reservas serão incluídas e clique em <span class="ui">Gerar relatório PDF</span>.</li>
+        </ol>
+        <figure><img src="img/manual/14-pdf-relatorio.jpg" alt="Primeira página do relatório consolidado" loading="lazy"><figcaption>Figura 11 – Relatório em A4 paisagem, com indicadores e reservas agrupadas por mês.</figcaption></figure>
+        <p>O relatório traz indicadores por situação e o total de itens solicitados. As reservas aparecem em ordem cronológica e agrupadas por mês, com protocolo, datas e horários, solicitante, atividade, materiais e situação.</p>
+      </section>
+
+      <!-- 9 -->
+      <section id="instituicao">
+        <h2><span class="n">9</span>Identificação institucional</h2>
+        <p>O nome da instituição e do setor aparece no cabeçalho dos PDFs. Para alterá-los, clique em <span class="ui">Identificação institucional</span>, na parte de baixo do menu lateral. Depois edite os campos e clique em <span class="ui">Salvar</span>.</p>
+        <figure class="narrow"><img src="img/manual/11-identificacao.jpg" alt="Janela de identificação institucional" loading="lazy"><figcaption>Figura 12 – Nome da instituição e setor responsável.</figcaption></figure>
+        <p>Essa configuração também fica salva no navegador e vale para os próximos documentos gerados.</p>
+      </section>
+
+      <!-- 10 -->
+      <section id="celular">
+        <h2><span class="n">10</span>Uso no celular</h2>
+        <div class="two">
+          <div>
+            <p>O sistema se adapta a telas pequenas:</p>
+            <ul>
+              <li>O menu fica escondido. Toque no botão <b>☰</b>, no canto superior esquerdo, para abri-lo.</li>
+              <li>O botão verde <b>+</b> no topo abre uma nova reserva.</li>
+              <li>A lista de reservas aparece em forma de cartões, com as ações embaixo de cada um.</li>
+              <li>Os PDFs são baixados normalmente e podem ser abertos, compartilhados ou impressos pelo próprio celular.</li>
+            </ul>
+            <div class="warn"><b>Atenção</b><p>As reservas cadastradas no celular ficam salvas <b>só no celular</b>. Elas não aparecem no computador, e o contrário também vale. Veja a <a href="#dados">seção 2</a>.</p></div>
+          </div>
+          <figure class="phone"><img src="img/manual/12-celular-menu.jpg" alt="Sistema no celular com o menu aberto" loading="lazy"><figcaption>Figura 13 – Menu aberto no celular.</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section id="duvidas">
+        <h2><span class="n">11</span>Dúvidas frequentes</h2>
+        <details><summary>As reservas sumiram. O que aconteceu?</summary>
+          <p>Provavelmente você abriu o sistema em outro navegador, outro computador, outro perfil do navegador ou uma aba anônima. Também acontece quando os dados de navegação são limpos. Volte ao navegador em que as reservas foram cadastradas. Se os dados foram apagados, não há como recuperá-los no sistema: use o último relatório consolidado salvo como referência.</p>
+        </details>
+        <details><summary>Posso usar o sistema em mais de um computador?</summary>
+          <p>Pode, mas cada computador terá sua própria lista, sem sincronização. Para manter tudo num só lugar, use sempre o mesmo computador e o mesmo navegador.</p>
+        </details>
+        <details><summary>O PDF não baixou.</summary>
+          <p>Verifique se o navegador bloqueou o download, normalmente indicado por um aviso na barra de endereço, e permita downloads para o site. No celular, procure o arquivo na pasta "Downloads" ou na barra de notificações.</p>
+        </details>
+        <details><summary>Errei um dado depois de gerar o PDF. E agora?</summary>
+          <p>Use <b>Editar</b>, corrija a informação, salve e gere o PDF novamente. O protocolo continua o mesmo. Descarte o documento antigo.</p>
+        </details>
+        <details><summary>O curso não aparece na lista.</summary>
+          <p>Confira se a <b>Área</b> correta foi escolhida, porque a lista de cursos muda conforme a área. Se a atividade envolve toda a área, use "Toda a área (sem curso específico)".</p>
+        </details>
+        <details><summary>Não consigo salvar a reserva.</summary>
+          <p>Algum campo obrigatório está vazio ou o horário final é igual ou anterior ao inicial. Os campos com problema ficam com borda vermelha. Em "Outros materiais", toda linha com quantidade precisa de um nome.</p>
+        </details>
+        <details><summary>Como imprimir este manual?</summary>
+          <p>Clique em <b>Imprimir / salvar em PDF</b>, no topo desta página. Na janela de impressão, você pode escolher a impressora ou a opção "Salvar como PDF".</p>
+        </details>
+      </section>
+    </main>
+  </div>
+  <footer>Centro Universitário Nobre – UNIFAN · Gerenciador de Reservas – Exposições no Pátio · Manual de utilização</footer>
+</body>
+</html>

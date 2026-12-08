@@ -14,6 +14,10 @@ Funciona **100% no navegador** (HTML, CSS e JavaScript puros): sem backend, sem 
 - **Relatório consolidado em PDF (A4 paisagem)**: todas as reservas ou um período escolhido, em ordem cronológica e agrupadas por mês, com indicadores no topo.
 - **Identificação institucional** configurável (nome da instituição e setor), exibida nos PDFs.
 
+## Manual de utilização
+
+O manual ilustrado está em [`manual.html`](manual.html). Ele também pode ser aberto pelo menu lateral do sistema e impresso ou salvo em PDF pelo botão no topo da página.
+
 ## Armazenamento
 
 Os registros ficam no `localStorage` do navegador. Eles continuam lá depois de fechar o navegador, mas **existem apenas naquele navegador e naquele computador**. Se você limpar os dados de navegação, os registros serão apagados.
@@ -32,6 +36,8 @@ Para testar localmente, basta abrir o `index.html` no navegador.
 
 ```
 index.html          interface (painel, reservas, formulário, relatório)
+manual.html         manual de utilização ilustrado
+img/manual/         capturas de tela usadas no manual
 css/styles.css      estilos (paleta azul e verde)
 js/storage.js       persistência em localStorage e protocolos
 js/pdf.js           geração dos PDFs (duas vias e relatório consolidado)

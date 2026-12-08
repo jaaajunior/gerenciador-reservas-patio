@@ -38,7 +38,7 @@ button { font: inherit; }
 .nav-item.active { background: rgba(255,255,255,.11); color: #fff; font-weight: 600; }
 .nav-item.active::before { content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 4px; border-radius: 0 4px 4px 0; background: var(--green); }
 .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
-.link-btn { display: flex; align-items: center; gap: 10px; background: transparent; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.85); border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 13px; text-align: left; }
+.link-btn { text-decoration: none; display: flex; align-items: center; gap: 10px; background: transparent; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.85); border-radius: 9px; padding: 9px 12px; cursor: pointer; font-size: 13px; text-align: left; }
 .link-btn:hover { background: rgba(255,255,255,.07); color: #fff; }
 .storage-note { margin: 0; font-size: 12px; color: rgba(255,255,255,.72); background: rgba(33,150,107,.16); border: 1px solid rgba(33,150,107,.35); border-radius: 9px; padding: 10px 12px; display: flex; gap: 8px; }
 .storage-note svg { width: 16px; height: 16px; color: #7fd3ae; margin-top: 2px; }
@@ -149,10 +149,12 @@ input:disabled { background: var(--gray-light); color: #9aa6b2; }
 .filters input, .filters select { padding: 8px 10px; font-size: 14px; }
 .table-wrap { overflow-x: auto; margin: 0 -22px; padding: 0 22px; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #fff; background: var(--blue); padding: 10px 12px; white-space: nowrap; }
+.table th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; color: #fff; background: var(--blue); padding: 10px 9px; white-space: nowrap; }
 .table th:first-child { border-radius: 8px 0 0 8px; }
 .table th:last-child { border-radius: 0 8px 8px 0; }
-.table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table td { padding: 10px 9px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table td.nowrap { white-space: nowrap; }
+.row-actions .icon-btn { width: 30px; height: 30px; }
 .table tbody tr:nth-child(even) td { background: #F8FAFB; }
 .table tbody tr:hover td { background: var(--green-light); }
 .table .num { text-align: center; }
