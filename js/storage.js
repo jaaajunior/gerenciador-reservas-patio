@@ -15,7 +15,7 @@
   ];
 
   var CONFIG_PADRAO = {
-    instituicao: 'Instituição de Ensino Superior',
+    instituicao: 'Centro Universitário Nobre - UNIFAN',
     setor: 'Coordenação de Infraestrutura e Eventos'
   };
 
