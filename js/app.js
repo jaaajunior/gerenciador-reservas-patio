@@ -91,7 +91,7 @@
       var mes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+p[1] - 1];
       return '<div class="up-item" data-ver="' + r.id + '" tabindex="0" role="button">' +
         '<div class="up-date"><b>' + p[2] + '</b><span>' + mes + '</span></div>' +
-        '<div class="up-info"><strong>' + esc(r.atividade) + '</strong><span>' + esc(r.nome) + ' · ' + esc(r.curso) +
+        '<div class="up-info"><strong>' + esc(r.atividade) + '</strong><span>' + esc(r.nome) + ' · ' + esc(Store.vinculo(r)) +
         ' · ' + horario(r) + ' · ' + Store.totalMateriais(r) + ' itens</span></div>' + badge(r.status) + '</div>';
     }).join('');
   }
@@ -105,7 +105,7 @@
       if (de && r.data < de) return false;
       if (ate && r.data > ate) return false;
       if (q) {
-        var alvo = [r.nome, r.responsavel, r.atividade, r.protocolo, r.curso].join(' ').toLowerCase();
+        var alvo = [r.nome, r.responsavel, r.atividade, r.protocolo, r.curso, Store.areaDe(r), r.modalidade].join(' ').toLowerCase();
         if (alvo.indexOf(q) < 0) return false;
       }
       return true;
@@ -117,7 +117,7 @@
     $('#tbody').innerHTML = lista.map(function (r) {
       return '<tr>' +
         '<td data-label="Protocolo"><span class="proto">' + esc(r.protocolo) + '</span></td>' +
-        '<td data-label="Solicitante"><div><span class="strong">' + esc(r.nome) + '</span><span class="sub">' + esc(r.curso) + '</span></div></td>' +
+        '<td data-label="Solicitante"><div><span class="strong">' + esc(r.nome) + '</span><span class="sub">' + esc(Store.vinculo(r)) + '</span></div></td>' +
         '<td data-label="Atividade">' + esc(r.atividade) + '</td>' +
         '<td data-label="Data">' + PDF.fmtData(r.data) + '</td>' +
         '<td data-label="Horário">' + horario(r) + '</td>' +
@@ -173,10 +173,26 @@
   function atualizarHint() { $('#customHint').classList.toggle('hidden', $$('#materiaisCustom .mat-row').length > 0); }
   function marcarQtd(row) { row.classList.toggle('has-qty', (parseInt($('.mat-qtd', row).value, 10) || 0) > 0); }
 
-  var CAMPOS = ['nome', 'curso', 'contato', 'responsavel', 'atividade', 'descricao', 'data', 'horaInicio', 'horaFim', 'horaMontagem', 'horaDesmontagem', 'observacoes'];
+  var CAMPOS = ['nome', 'modalidade', 'contato', 'responsavel', 'atividade', 'descricao', 'data', 'horaInicio', 'horaFim', 'horaMontagem', 'horaDesmontagem', 'observacoes'];
+
+  function preencherCursos(sel) {
+    var area = Store.AREAS.find(function (a) { return a.nome === $('#area').value; });
+    var c = $('#curso');
+    if (!area) {
+      c.innerHTML = '<option value="">Selecione a área primeiro</option>';
+      c.disabled = true;
+      return;
+    }
+    c.disabled = false;
+    c.innerHTML = '<option value="">Toda a área (sem curso específico)</option>' +
+      area.cursos.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+    if (sel && area.cursos.indexOf(sel) < 0) c.insertAdjacentHTML('beforeend', '<option>' + esc(sel) + '</option>');
+    c.value = sel || '';
+  }
 
   function resetForm() {
     $('#form').reset();
+    preencherCursos('');
     $('#editId').value = '';
     $('#materiaisCustom').innerHTML = '';
     $$('#materiaisFixos .mat-row').forEach(marcarQtd);
@@ -189,9 +205,8 @@
     resetForm();
     $('#editId').value = r.id;
     CAMPOS.forEach(function (c) { $('#' + c).value = r[c] || ''; });
-    if (r.curso && !$$('#curso option').some(function (o) { return o.value === r.curso; })) {
-      var o = document.createElement('option'); o.textContent = r.curso; $('#curso').appendChild(o); $('#curso').value = r.curso;
-    }
+    $('#area').value = Store.areaDe(r);
+    preencherCursos(r.curso || '');
     Store.MATERIAIS_PADRAO.forEach(function (m) {
       var it = (r.materiais || {})[m.id] || {};
       var row = $('[data-mat="' + m.id + '"]');
@@ -208,6 +223,8 @@
   function coletar() {
     var d = {};
     CAMPOS.forEach(function (c) { d[c] = $('#' + c).value.trim(); });
+    d.area = $('#area').value;
+    d.curso = $('#curso').value;
     d.materiais = {};
     Store.MATERIAIS_PADRAO.forEach(function (m) {
       var row = $('[data-mat="' + m.id + '"]');
@@ -223,7 +240,7 @@
   function validar() {
     $$('.invalid').forEach(function (e) { e.classList.remove('invalid'); });
     var erros = [];
-    ['nome', 'curso', 'responsavel', 'atividade', 'data', 'horaInicio', 'horaFim'].forEach(function (c) {
+    ['nome', 'area', 'responsavel', 'atividade', 'data', 'horaInicio', 'horaFim'].forEach(function (c) {
       if (!$('#' + c).value.trim()) { $('#' + c).classList.add('invalid'); erros.push(c); }
     });
     var hi = $('#horaInicio').value, hf = $('#horaFim').value;
@@ -288,7 +305,8 @@
     var corpo =
       '<div class="detail-top"><div><small>Protocolo</small><span class="proto">' + esc(r.protocolo) + '</span></div>' + badge(r.status) + '</div>' +
       '<div class="dsec"><h4>Solicitante</h4><div class="dgrid">' +
-        campo('Nome completo', r.nome) + campo('Curso, núcleo ou setor', r.curso) +
+        campo('Nome completo', r.nome) + campo('Área', Store.areaDe(r)) +
+        campo('Curso', r.curso || 'Toda a área') + campo('Modalidade', r.modalidade) +
         campo('Contato', r.contato) + campo('Responsável pela solicitação', r.responsavel) + '</div></div>' +
       '<div class="dsec"><h4>Atividade</h4><div class="dgrid">' +
         campo('Nome ou título', r.atividade, true) + campo('Descrição / finalidade', r.descricao, true) +
@@ -403,6 +421,8 @@
   function init() {
     if (!window.localStorage) { toast('Este navegador não permite armazenamento local.', 'error'); }
     $('#materiaisFixos').innerHTML = Store.MATERIAIS_PADRAO.map(linhaMaterialFixo).join('');
+    $('#area').insertAdjacentHTML('beforeend', Store.AREAS.map(function (a) { return '<option>' + esc(a.nome) + '</option>'; }).join(''));
+    $('#area').addEventListener('change', function () { preencherCursos(''); });
 
     document.addEventListener('click', function (e) {
       var t = e.target.closest('button, [data-ver]');

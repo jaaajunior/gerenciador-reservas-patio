@@ -14,6 +14,30 @@
     { id: 'cadeiras', nome: 'Cadeiras' }
   ];
 
+  var AREAS = [
+    { nome: 'Tecnologia e Engenharias', cursos: ['Análise e Desenvolvimento de Sistemas', 'Engenharia da Computação', 'Engenharia de Software'] },
+    { nome: 'Gestão e Negócios', cursos: ['Administração', 'Ciências Contábeis', 'Gestão Financeira', 'Logística'] },
+    { nome: 'Saúde', cursos: ['Biomedicina', 'Educação Física', 'Enfermagem', 'Farmácia', 'Fisioterapia', 'Fonoaudiologia', 'Medicina', 'Nutrição', 'Psicologia', 'Radiologia', 'Terapia Ocupacional'] },
+    { nome: 'Arquitetura e Design', cursos: ['Arquitetura e Urbanismo', 'Design de Interiores'] },
+    { nome: 'Ciências Jurídicas', cursos: ['Direito'] }
+  ];
+  var AREA_ANTIGA = { 'Arquitetura e Interiores': 'Arquitetura e Design' };
+
+  /* Área do registro (registros antigos guardavam só o curso) */
+  function areaDe(r) {
+    if (r.area) return AREA_ANTIGA[r.area] || r.area;
+    var a = AREAS.find(function (x) { return x.cursos.indexOf(r.curso) >= 0; });
+    return a ? a.nome : '';
+  }
+
+  /* Texto curto de vínculo: curso, ou a área inteira, + modalidade */
+  function vinculo(r, comModalidade) {
+    var area = areaDe(r);
+    var base = r.curso || (area ? 'Área de ' + area : '');
+    if (comModalidade !== false && r.modalidade) base += (base ? ' · ' : '') + r.modalidade;
+    return base;
+  }
+
   var CONFIG_PADRAO = {
     instituicao: 'Centro Universitário Nobre - UNIFAN',
     setor: 'Coordenação de Infraestrutura e Eventos'
@@ -115,6 +139,9 @@
 
   global.Store = {
     MATERIAIS_PADRAO: MATERIAIS_PADRAO,
+    AREAS: AREAS,
+    areaDe: areaDe,
+    vinculo: vinculo,
     all: function () { return clone(all()); },
     get: get,
     create: create,

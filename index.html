@@ -139,39 +139,18 @@
             <div class="card-head"><h2><span class="step">1</span>Identificação do solicitante</h2></div>
             <div class="grid">
               <label class="field span-2"><span>Nome completo *</span><input id="nome" required maxlength="120"></label>
-              <label class="field"><span>Curso, núcleo ou setor *</span>
-                <select id="curso" required>
-                  <option value="">Selecione…</option>
-                  <optgroup label="Tecnologia e Engenharias">
-                    <option>Análise e Desenvolvimento de Sistemas</option>
-                    <option>Engenharia da Computação</option>
-                    <option>Engenharia de Software</option>
-                  </optgroup>
-                  <optgroup label="Gestão e Negócios">
-                    <option>Administração</option>
-                    <option>Ciências Contábeis</option>
-                    <option>Gestão Financeira</option>
-                    <option>Logística</option>
-                  </optgroup>
-                  <optgroup label="Saúde">
-                    <option>Biomedicina</option>
-                    <option>Educação Física</option>
-                    <option>Enfermagem</option>
-                    <option>Farmácia</option>
-                    <option>Fisioterapia</option>
-                    <option>Fonoaudiologia</option>
-                    <option>Nutrição</option>
-                    <option>Psicologia</option>
-                    <option>Radiologia</option>
-                    <option>Terapia Ocupacional</option>
-                  </optgroup>
-                  <optgroup label="Ciências Jurídicas">
-                    <option>Direito</option>
-                  </optgroup>
-                  <optgroup label="Arquitetura e Interiores">
-                    <option>Arquitetura e Urbanismo</option>
-                    <option>Design de Interiores</option>
-                  </optgroup>
+              <label class="field"><span>Área *</span>
+                <select id="area" required><option value="">Selecione a área…</option></select>
+              </label>
+              <label class="field"><span>Curso</span>
+                <select id="curso" disabled><option value="">Selecione a área primeiro</option></select>
+              </label>
+              <label class="field"><span>Modalidade</span>
+                <select id="modalidade">
+                  <option value="">Não se aplica</option>
+                  <option>Presencial</option>
+                  <option>Semipresencial</option>
+                  <option>EAD</option>
                 </select>
               </label>
               <label class="field"><span>Telefone ou contato <em>(opcional)</em></span><input id="contato" maxlength="80" inputmode="tel"></label>

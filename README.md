@@ -6,7 +6,7 @@ Funciona **100% no navegador** (HTML, CSS e JavaScript puros): sem backend, sem 
 
 ## Funcionalidades
 
-- **Cadastro de reservas**: solicitante (com seleção de curso, núcleo ou setor), dados da exposição, horários de realização, montagem e desmontagem, materiais padrão e materiais personalizados adicionados na hora.
+- **Cadastro de reservas**: solicitante (área, curso opcional e modalidade: Presencial, Semipresencial ou EAD), dados da exposição, horários de realização, montagem e desmontagem, materiais padrão e materiais personalizados adicionados na hora.
 - **Gerenciamento**: listagem com protocolo automático, filtros por data, solicitante e situação; visualizar, editar, excluir (com confirmação) e gerar PDF.
 - **Situações**: Pendente, Aprovada, Concluída, Cancelada.
 - **Painel**: total de reservas, pendentes, aprovadas, próximas exposições e lista das próximas atividades.

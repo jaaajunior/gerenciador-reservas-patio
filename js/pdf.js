@@ -244,8 +244,13 @@
 
     // Solicitante
     var solic = [
-      [{ l: 'Nome completo', v: r.nome, p: 1.25 }, { l: 'Curso, núcleo ou setor', v: r.curso, p: 1 }],
-      [{ l: 'Contato', v: r.contato, p: 1 }, { l: 'Responsável pela solicitação', v: r.responsavel, p: 1.25 }]
+      [{ l: 'Nome completo', v: r.nome, p: 1.3 }, { l: 'Responsável pela solicitação', v: r.responsavel, p: 1 }],
+      [
+        { l: 'Área', v: global.Store.areaDe(r), p: 1.1 },
+        { l: 'Curso', v: r.curso || 'Toda a área', p: 1.35 },
+        { l: 'Modalidade', v: r.modalidade, p: 0.75 },
+        { l: 'Contato', v: r.contato, p: 0.9 }
+      ]
     ];
     y = tituloSecao(doc, 'Identificação do solicitante', y);
     y = blocoCampos(doc, solic, y) + 5.2;
@@ -492,7 +497,7 @@
         r.protocolo,
         fmtData(r.data) + ' (' + diaSemana(r.data) + ')\nRealização: ' + intervalo(r.horaInicio, r.horaFim) +
           '\nMontagem: ' + hora(r.horaMontagem) + '\nDesmontagem: ' + hora(r.horaDesmontagem),
-        txt(r.nome) + '\n' + txt(r.curso) + (r.contato ? '\n' + r.contato : '') + '\nResp.: ' + txt(r.responsavel),
+        txt(r.nome) + '\n' + txt(global.Store.vinculo(r)) + (r.contato ? '\n' + r.contato : '') + '\nResp.: ' + txt(r.responsavel),
         txt(r.atividade) + (desc ? '\n' + desc : ''),
         matsTxt,
         r.status
