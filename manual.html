@@ -76,9 +76,9 @@
     .flow div { background: var(--gray); border-radius: 10px; padding: 14px; border-top: 4px solid var(--green); font-size: 14.5px; }
     .flow b { display: block; color: var(--navy); margin-bottom: 4px; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    details { border: 1px solid var(--border); border-radius: 10px; padding: 0 16px; margin-bottom: 10px; }
-    details[open] { padding-bottom: 12px; }
-    summary { cursor: pointer; font-weight: 600; color: var(--navy); padding: 13px 0; list-style-position: outside; }
+    .faq { border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; background: #fff; }
+    .faq h4 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+    .faq p { margin: 0; }
     footer { text-align: center; color: var(--soft); font-size: 13.5px; padding: 0 20px 40px; }
 
     @media (max-width: 900px) {
@@ -99,9 +99,8 @@
       .wrap { display: block; padding: 18px 0 0; max-width: none; }
       main section { border: 0; padding: 0; margin: 0 0 22px; }
       h2, h3 { break-after: avoid; }
-      figure, table, .note, .tip, .warn, details { break-inside: avoid; }
+      figure, table, .note, .tip, .warn, .faq { break-inside: avoid; }
       figure img { box-shadow: none; max-width: 82% !important; }
-      details { border: 0; padding: 0; } details > *:not(summary) { display: block; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       footer { padding-top: 10px; }
     }
@@ -368,27 +367,13 @@
       <!-- 11 -->
       <section id="duvidas">
         <h2><span class="n">11</span>Dúvidas frequentes</h2>
-        <details><summary>As reservas sumiram. O que aconteceu?</summary>
-          <p>Provavelmente você abriu o sistema em outro navegador, outro computador, outro perfil do navegador ou uma aba anônima. Também acontece quando os dados de navegação são limpos. Volte ao navegador em que as reservas foram cadastradas. Se os dados foram apagados, não há como recuperá-los no sistema: use o último relatório consolidado salvo como referência.</p>
-        </details>
-        <details><summary>Posso usar o sistema em mais de um computador?</summary>
-          <p>Pode, mas cada computador terá sua própria lista, sem sincronização. Para manter tudo num só lugar, use sempre o mesmo computador e o mesmo navegador.</p>
-        </details>
-        <details><summary>O PDF não baixou.</summary>
-          <p>Verifique se o navegador bloqueou o download, normalmente indicado por um aviso na barra de endereço, e permita downloads para o site. No celular, procure o arquivo na pasta "Downloads" ou na barra de notificações.</p>
-        </details>
-        <details><summary>Errei um dado depois de gerar o PDF. E agora?</summary>
-          <p>Use <b>Editar</b>, corrija a informação, salve e gere o PDF novamente. O protocolo continua o mesmo. Descarte o documento antigo.</p>
-        </details>
-        <details><summary>O curso não aparece na lista.</summary>
-          <p>Confira se a <b>Área</b> correta foi escolhida, porque a lista de cursos muda conforme a área. Se a atividade envolve toda a área, use "Toda a área (sem curso específico)".</p>
-        </details>
-        <details><summary>Não consigo salvar a reserva.</summary>
-          <p>Algum campo obrigatório está vazio ou o horário final é igual ou anterior ao inicial. Os campos com problema ficam com borda vermelha. Em "Outros materiais", toda linha com quantidade precisa de um nome.</p>
-        </details>
-        <details><summary>Como imprimir este manual?</summary>
-          <p>Clique em <b>Imprimir / salvar em PDF</b>, no topo desta página. Na janela de impressão, você pode escolher a impressora ou a opção "Salvar como PDF".</p>
-        </details>
+        <div class="faq"><h4>As reservas sumiram. O que aconteceu?</h4><p>Provavelmente você abriu o sistema em outro navegador, outro computador, outro perfil do navegador ou uma aba anônima. Também acontece quando os dados de navegação são limpos. Volte ao navegador em que as reservas foram cadastradas. Se os dados foram apagados, não há como recuperá-los no sistema: use o último relatório consolidado salvo como referência.</p></div>
+        <div class="faq"><h4>Posso usar o sistema em mais de um computador?</h4><p>Pode, mas cada computador terá sua própria lista, sem sincronização. Para manter tudo num só lugar, use sempre o mesmo computador e o mesmo navegador.</p></div>
+        <div class="faq"><h4>O PDF não baixou.</h4><p>Verifique se o navegador bloqueou o download, normalmente indicado por um aviso na barra de endereço, e permita downloads para o site. No celular, procure o arquivo na pasta "Downloads" ou na barra de notificações.</p></div>
+        <div class="faq"><h4>Errei um dado depois de gerar o PDF. E agora?</h4><p>Use <b>Editar</b>, corrija a informação, salve e gere o PDF novamente. O protocolo continua o mesmo. Descarte o documento antigo.</p></div>
+        <div class="faq"><h4>O curso não aparece na lista.</h4><p>Confira se a <b>Área</b> correta foi escolhida, porque a lista de cursos muda conforme a área. Se a atividade envolve toda a área, use "Toda a área (sem curso específico)".</p></div>
+        <div class="faq"><h4>Não consigo salvar a reserva.</h4><p>Algum campo obrigatório está vazio ou o horário final é igual ou anterior ao inicial. Os campos com problema ficam com borda vermelha. Em "Outros materiais", toda linha com quantidade precisa de um nome.</p></div>
+        <div class="faq"><h4>Como imprimir este manual?</h4><p>Clique em <b>Imprimir / salvar em PDF</b>, no topo desta página. Na janela de impressão, você pode escolher a impressora ou a opção "Salvar como PDF".</p></div>
       </section>
     </main>
   </div>
