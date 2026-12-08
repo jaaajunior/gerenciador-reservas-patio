@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerenciador de Reservas – Exposições no Pátio</title>
+  <meta name="description" content="Registro, gerenciamento e emissão de PDFs de reservas de materiais para exposições no pátio institucional.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312345A'/%3E%3Cpath d='M8 21h16M10 21v-6h12v6M12 15v-3h8v3' stroke='%2321966B' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- Barra lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="8" fill="#246B9A"/><path d="M8 21h16M10 21v-6h12v6M12 15v-3h8v3" stroke="#E8F5EE" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <strong>Reservas do Pátio</strong>
+          <span>Gerenciador de Exposições</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg>Painel
+        </button>
+        <button class="nav-item" data-view="reservas">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h16v2H4z"/></svg>Reservas
+        </button>
+        <button class="nav-item" data-view="form" id="navNova">
+          <svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg>Nova reserva
+        </button>
+        <button class="nav-item" data-view="relatorio">
+          <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zm8 1.5V8h4.5M9 12h8v1.6H9zm0 3.5h8v1.6H9z"/></svg>Relatório PDF
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="link-btn" id="btnConfig" type="button">
+          <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.6 4.6-.1-2.2 2-1.6-2-3.4-2.4.9a8 8 0 0 0-1.9-1.1L15.8 3h-4l-.4 2.6c-.7.3-1.3.7-1.9 1.1L7 5.8 5 9.2l2 1.6a8 8 0 0 0 0 2.2l-2 1.6 2 3.4 2.4-.9c.6.4 1.2.8 1.9 1.1l.4 2.6h4l.4-2.6c.7-.3 1.3-.7 1.9-1.1l2.4.9 2-3.4z"/></svg>
+          Identificação institucional
+        </button>
+        <p class="storage-note">
+          <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg>
+          <span>Os dados são salvos <b>somente neste navegador</b> (armazenamento local). Limpar os dados do navegador apaga os registros.</span>
+        </p>
+      </div>
+    </aside>
+
+    <!-- Conteúdo -->
+    <div class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <div>
+          <h1 id="pageTitle">Painel</h1>
+          <p id="pageSub" class="muted">Visão geral das reservas e próximas exposições</p>
+        </div>
+        <button class="btn btn-primary top-new" data-goto="form">
+          <svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg><span>Nova reserva</span>
+        </button>
+      </header>
+
+      <!-- PAINEL -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpis">
+          <div class="kpi"><span class="kpi-label">Total de reservas</span><strong id="kpiTotal">0</strong><span class="kpi-bar navy"></span></div>
+          <div class="kpi"><span class="kpi-label">Pendentes</span><strong id="kpiPend">0</strong><span class="kpi-bar amber"></span></div>
+          <div class="kpi"><span class="kpi-label">Aprovadas</span><strong id="kpiAprov">0</strong><span class="kpi-bar green"></span></div>
+          <div class="kpi"><span class="kpi-label">Próximas exposições</span><strong id="kpiProx">0</strong><span class="kpi-bar blue"></span></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Próximas atividades</h2>
+            <button class="btn btn-ghost btn-sm" data-goto="reservas">Ver todas</button>
+          </div>
+          <div id="proximasList" class="upcoming"></div>
+        </div>
+      </section>
+
+      <!-- LISTAGEM -->
+      <section class="view" id="view-reservas">
+        <div class="card">
+          <div class="filters">
+            <label class="field grow">
+              <span>Solicitante, atividade ou protocolo</span>
+              <input type="search" id="fBusca" placeholder="Buscar…">
+            </label>
+            <label class="field">
+              <span>Data inicial</span>
+              <input type="date" id="fDe">
+            </label>
+            <label class="field">
+              <span>Data final</span>
+              <input type="date" id="fAte">
+            </label>
+            <label class="field">
+              <span>Situação</span>
+              <select id="fStatus">
+                <option value="">Todas</option>
+                <option>Pendente</option>
+                <option>Aprovada</option>
+                <option>Concluída</option>
+                <option>Cancelada</option>
+              </select>
+            </label>
+            <button class="btn btn-ghost btn-sm clear-filters" id="fLimpar" type="button">Limpar filtros</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="tabela">
+              <thead>
+                <tr>
+                  <th>Protocolo</th>
+                  <th>Solicitante</th>
+                  <th>Atividade</th>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th class="num">Materiais</th>
+                  <th>Situação</th>
+                  <th class="actions-col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="emptyList" class="empty hidden">
+            <p>Nenhuma reserva encontrada.</p>
+            <button class="btn btn-primary btn-sm" data-goto="form">Cadastrar reserva</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULÁRIO -->
+      <section class="view" id="view-form">
+        <form id="form" novalidate autocomplete="off">
+          <input type="hidden" id="editId">
+          <div class="card">
+            <div class="card-head"><h2><span class="step">1</span>Identificação do solicitante</h2></div>
+            <div class="grid">
+              <label class="field span-2"><span>Nome completo *</span><input id="nome" required maxlength="120"></label>
+              <label class="field"><span>Curso, núcleo ou setor *</span>
+                <select id="curso" required>
+                  <option value="">Selecione…</option>
+                  <optgroup label="Tecnologia e Engenharias">
+                    <option>Análise e Desenvolvimento de Sistemas</option>
+                    <option>Engenharia da Computação</option>
+                    <option>Engenharia de Software</option>
+                  </optgroup>
+                  <optgroup label="Gestão e Negócios">
+                    <option>Administração</option>
+                    <option>Ciências Contábeis</option>
+                    <option>Gestão Financeira</option>
+                    <option>Logística</option>
+                  </optgroup>
+                  <optgroup label="Saúde">
+                    <option>Biomedicina</option>
+                    <option>Educação Física</option>
+                    <option>Enfermagem</option>
+                    <option>Farmácia</option>
+                    <option>Fisioterapia</option>
+                    <option>Fonoaudiologia</option>
+                    <option>Nutrição</option>
+                    <option>Psicologia</option>
+                    <option>Radiologia</option>
+                    <option>Terapia Ocupacional</option>
+                  </optgroup>
+                  <optgroup label="Ciências Jurídicas">
+                    <option>Direito</option>
+                  </optgroup>
+                  <optgroup label="Arquitetura e Interiores">
+                    <option>Arquitetura e Urbanismo</option>
+                    <option>Design de Interiores</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label class="field"><span>Telefone ou contato <em>(opcional)</em></span><input id="contato" maxlength="80" inputmode="tel"></label>
+              <label class="field span-2"><span>Responsável pela solicitação *</span><input id="responsavel" required maxlength="120"></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2><span class="step">2</span>Informações da exposição</h2></div>
+            <div class="grid">
+              <label class="field span-2"><span>Nome ou título da atividade *</span><input id="atividade" required maxlength="140"></label>
+              <label class="field span-2"><span>Descrição ou finalidade</span><textarea id="descricao" rows="3" maxlength="800"></textarea></label>
+              <label class="field"><span>Data da realização *</span><input type="date" id="data" required></label>
+              <div class="field"><span>Horário de realização *</span>
+                <div class="pair"><input type="time" id="horaInicio" required aria-label="Horário inicial"><b>às</b><input type="time" id="horaFim" required aria-label="Horário final"></div>
+              </div>
+              <label class="field"><span>Horário de montagem</span><input type="time" id="horaMontagem"></label>
+              <label class="field"><span>Horário de desmontagem</span><input type="time" id="horaDesmontagem"></label>
+              <label class="field span-2"><span>Observações adicionais</span><textarea id="observacoes" rows="2" maxlength="800"></textarea></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2><span class="step">3</span>Materiais solicitados</h2></div>
+            <div class="materials" id="materiaisFixos"></div>
+            <div class="custom-head">
+              <h3>Outros materiais</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="addMaterial">
+                <svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg>Adicionar material
+              </button>
+            </div>
+            <div class="materials" id="materiaisCustom"></div>
+            <p class="muted small" id="customHint">Use “Adicionar material” para incluir itens não listados acima (ex.: painel expositor, caixa de som).</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2><span class="step">4</span>Situação</h2></div>
+            <div class="status-picker" id="statusPicker">
+              <label><input type="radio" name="status" value="Pendente" checked><span class="badge s-pendente">Pendente</span></label>
+              <label><input type="radio" name="status" value="Aprovada"><span class="badge s-aprovada">Aprovada</span></label>
+              <label><input type="radio" name="status" value="Concluída"><span class="badge s-concluida">Concluída</span></label>
+              <label><input type="radio" name="status" value="Cancelada"><span class="badge s-cancelada">Cancelada</span></label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="btnCancelar">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btnSalvar">Salvar reserva</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RELATÓRIO -->
+      <section class="view" id="view-relatorio">
+        <div class="card report-card">
+          <div class="card-head"><h2>Relatório consolidado em PDF</h2></div>
+          <p class="muted">Gera um único documento com as reservas em ordem cronológica: solicitante, atividade, datas e horários, materiais e situação.</p>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="periodo" value="todas" checked><span><b>Todas as reservas</b><small>Exporta todos os registros cadastrados</small></span></label>
+            <label class="radio-card"><input type="radio" name="periodo" value="periodo"><span><b>Período selecionado</b><small>Filtra pela data de realização</small></span></label>
+          </div>
+          <div class="grid period" id="periodFields">
+            <label class="field"><span>De</span><input type="date" id="rDe" disabled></label>
+            <label class="field"><span>Até</span><input type="date" id="rAte" disabled></label>
+          </div>
+          <label class="check"><input type="checkbox" id="rCanceladas" checked> Incluir reservas canceladas</label>
+          <div class="report-foot">
+            <span class="muted" id="rCount"></span>
+            <button class="btn btn-primary" id="btnRelatorio" type="button">
+              <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Gerar relatório PDF
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Modal genérico -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" data-close aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
